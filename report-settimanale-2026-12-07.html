@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report settimanale portafoglio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0d1530,#e9ecf5);--mut:light-dark(#5a6380,#9aa3bf);--band:#0b1f4b;--bandink:#ffffff;--acc:light-dark(#d10f58,#ff4d8d);--ly:light-dark(#b9c0d3,#46506e);--rule:light-dark(#e3e6ee,#1d2a4d);--pane:light-dark(#f6f7fa,#0c1733);--good:light-dark(#0a7d4f,#3ccf8e);--bad:light-dark(#c2410c,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+h2{font-size:24px;font-weight:700;margin-bottom:6px}
+h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink);padding-top:2.4rem}
+.top p{color:#c9d2ea;max-width:72ch;margin:10px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:#24396b;margin-top:26px;border:1px solid #24396b}
+.kpi{background:var(--band);padding:14px 16px}
+.kpi b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Red Hat Display",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:#c9d2ea}
+.kpi i{font-style:normal;font-weight:700;color:#7ff0b8}
+.kpi i.neg{color:#ffb38a}
+.grid2{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.grid2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:14px}
+.bars .lab{white-space:nowrap}
+.track{display:grid;gap:3px}
+.bar{height:12px;border-radius:2px;background:var(--acc)}
+.bar.ly{background:var(--ly);height:8px}
+.val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.val small{color:var(--mut)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:12px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:10px;margin-right:6px;background:var(--acc);vertical-align:-1px;border-radius:2px}
+.legend span.l::before{background:var(--ly)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--mut);text-align:left;border-bottom:1px solid var(--rule);padding:8px 6px}
+td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hi{color:var(--good);font-weight:700}.lo{color:var(--bad);font-weight:700}
+.pane{background:var(--pane);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.occ{display:inline-block;width:60px;height:8px;background:var(--rule);border-radius:2px;vertical-align:middle;margin-right:6px;position:relative}
+.occ i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:2px}
+.occ em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+ul.act{margin:0;padding-left:18px}ul.act li{margin-bottom:8px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
+.days{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;align-items:end;height:110px;margin-top:8px}
+.days div{background:var(--acc);border-radius:2px 2px 0 0;position:relative}
+.days div.we{background:color-mix(in srgb,var(--acc) 60%,var(--ly))}
+.dlab{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;font-size:11px;color:var(--mut);margin-top:4px}
+.dlab span{text-align:center}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut)}.dlab span:nth-child(odd){visibility:hidden}}
+</style></head><body>
+
+<section class="band top"><div class="wrap">
+<h1>Pick-up +50% sul 2025 grazie a Capodanno; 27/12–5/1 ancora quasi vuoto</h1>
+<p>Settimana 30 novembre – 6 dicembre 2026, 85 appartamenti attivi. Prenotazioni nette (escluse cancellate) confrontate con la stessa settimana 2025 (1–7 dicembre). Fonte: Beyond.</p>
+<div class="kpis">
+<div class="kpi"><b>67</b><span>prenotazioni nette <i>=</i></span></div>
+<div class="kpi"><b>209</b><span>notti <i>+10%</i></span></div>
+<div class="kpi"><b>€18.343</b><span>ricavo <i>+50%</i></span></div>
+<div class="kpi"><b>€87,8</b><span>ADR <i>+36%</i></span></div>
+<div class="kpi"><b>18%</b><span>occupazione 30 gg <i class="neg">−6 pt</i> vs 2025 alla stessa data</span></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div>
+<h2>Per quando sono arrivate le prenotazioni</h2>
+<p class="sub">Notti prenotate nella settimana, per mese di soggiorno. Due notti su tre cadono a dicembre, ma una parte crescente arriva per gennaio–febbraio e per la primavera-estate 2027.</p>
+<div class="bars" id="months"></div>
+<div class="legend"><span>2026 (30/11–6/12)</span><span class="l">2025 (1–7/12)</span></div>
+</div>
+<div>
+<h2>Anticipo di prenotazione</h2>
+<p class="sub">Numero di prenotazioni per giorni tra prenotazione e check-in.</p>
+<div class="bars" id="lead"></div>
+<p class="note">Il last-minute (entro 7 giorni) sale a 39 prenotazioni contro 25. Calano quelle a 8–30 giorni (15 contro 39): Natale e Capodanno si stanno prenotando più tardi del 2025. Crescono quelle oltre i 30 giorni (13 contro 3).</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Migliori per ADR</h2>
+<div class="scroll"><table><thead><tr><th>Appartamento</th><th class="n">Check-in</th><th class="n">Notti</th><th class="n">Ricavo</th><th class="n">ADR</th></tr></thead><tbody>
+<tr><td>Monaco – Villa del Golfo</td><td class="n">31/12/26</td><td class="n">2</td><td class="n">€1.277</td><td class="n hi">€638</td></tr>
+<tr><td>Al Castello – Villa Anna Grande</td><td class="n">19/07/27</td><td class="n">4</td><td class="n">€2.176</td><td class="n hi">€544</td></tr>
+<tr><td>San Francesco 5</td><td class="n">31/12/26</td><td class="n">1</td><td class="n">€270</td><td class="n hi">€270</td></tr>
+<tr><td>Baita del Plan</td><td class="n">31/12/26</td><td class="n">2</td><td class="n">€529</td><td class="n hi">€264</td></tr>
+<tr><td>Colombo 8</td><td class="n">26/03/27</td><td class="n">4</td><td class="n">€777</td><td class="n hi">€194</td></tr>
+</tbody></table></div>
+<p class="note">Villa del Golfo ha preso anche Natale (24–30/12, €1.131, €188 a notte): in una settimana ha incassato €2.407.</p>
+</div>
+<div>
+<h2>Peggiori per ADR</h2>
+<div class="scroll"><table><thead><tr><th>Appartamento</th><th class="n">Check-in</th><th class="n">Notti</th><th class="n">Ricavo</th><th class="n">ADR</th></tr></thead><tbody>
+<tr><td>Pia 8</td><td class="n">04/12/26</td><td class="n">5</td><td class="n">€181</td><td class="n lo">€36</td></tr>
+<tr><td>Bracelli</td><td class="n">08/12/26</td><td class="n">1</td><td class="n">€37</td><td class="n lo">€37</td></tr>
+<tr><td>Assereto (6 ospiti)</td><td class="n">06/12/26</td><td class="n">2</td><td class="n">€74</td><td class="n lo">€37</td></tr>
+<tr><td>Bracelli</td><td class="n">09/12/26</td><td class="n">3</td><td class="n">€115</td><td class="n lo">€38</td></tr>
+<tr><td>Saredo 22</td><td class="n">06/12/26</td><td class="n">2</td><td class="n">€79</td><td class="n lo">€40</td></tr>
+</tbody></table></div>
+<p class="note">Tutte last-minute (0–7 giorni). Pia 8 è stata pubblicata a €36 a notte, sotto il suo minimo di €45: lo sconto per soggiorni lunghi scende sotto il minimo. Assereto ha 6 ospiti a €37: controlla il supplemento per ospite extra. Famagosta 13 ha preso 7 notti a €40 (minimo €45).</p>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--pane)"><div class="wrap">
+<h2>Portafoglio rispetto al 2025</h2>
+<p class="sub">Prenotazioni in portafoglio oggi, confrontate con lo stesso giorno del 2025 e con il risultato finale del 2025.</p>
+<div class="scroll"><table><thead><tr><th>Prossimi 30 giorni (7/12–5/1)</th><th class="n">2026 oggi</th><th class="n">2025 stessa data</th><th class="n">Var.</th><th class="n">2025 finale</th></tr></thead><tbody>
+<tr><td>Ricavo prenotato</td><td class="n">€37.778</td><td class="n">€30.516</td><td class="n hi">+24%</td><td class="n">€67.458</td></tr>
+<tr><td>Notti prenotate</td><td class="n">425</td><td class="n">363</td><td class="n hi">+17%</td><td class="n">860</td></tr>
+<tr><td>Occupazione</td><td class="n">18%</td><td class="n">24%</td><td class="n lo">−6 pt</td><td class="n">57%</td></tr>
+<tr><td>ADR</td><td class="n">€89</td><td class="n">€84</td><td class="n hi">+6%</td><td class="n">€78</td></tr>
+<tr><td>RevPAN</td><td class="n">€16</td><td class="n">€20</td><td class="n lo">−21%</td><td class="n">€44</td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:22px">
+<div class="scroll"><table><thead><tr><th>Prossimi 7 giorni (7–13/12)</th><th class="n">2026</th><th class="n">2025 stessa data</th><th class="n">Var.</th></tr></thead><tbody>
+<tr><td>Ricavo</td><td class="n">€8.650</td><td class="n">€7.660</td><td class="n hi">+13%</td></tr>
+<tr><td>Occupazione</td><td class="n">29%</td><td class="n">37%</td><td class="n lo">−8 pt</td></tr>
+<tr><td>ADR</td><td class="n">€54</td><td class="n">€60</td><td class="n lo">−10%</td></tr>
+</tbody></table><p class="note">Il ricavo è già sopra il finale 2025 della stessa settimana (€8.335).</p></div>
+<div class="scroll"><table><thead><tr><th>Prossimi 12 mesi</th><th class="n">2026</th><th class="n">2025 stessa data</th><th class="n">Var.</th></tr></thead><tbody>
+<tr><td>Ricavo</td><td class="n">€158.907</td><td class="n">€73.474</td><td class="n hi">+116%</td></tr>
+<tr><td>Notti</td><td class="n">1.320</td><td class="n">769</td><td class="n hi">+72%</td></tr>
+<tr><td>ADR</td><td class="n">€120</td><td class="n">€96</td><td class="n hi">+26%</td></tr>
+</tbody></table></div>
+</div>
+<h3 style="margin-top:26px">Occupazione giorno per giorno, prossimi 30 giorni</h3>
+<p class="sub">Quota di appartamenti occupati ogni notte (escluso Pia 14, affittato a lungo termine).</p>
+<div class="days" id="days"></div><div class="dlab" id="dlab"></div>
+<p class="note">Ricavi e notti crescono ma l'occupazione scende perché il portafoglio è più grande del 2025. Per eguagliare il risultato finale 2025 su questi 30 giorni servono ancora circa €29.700. Health score del portafoglio 74/100. Canali: Booking.com 56%, Airbnb 43%. La permanenza media è 3,0 notti (mercato 2,1), con un soggiorno minimo medio di 3,0 notti (mercato 2,3).</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Appartamenti in ritardo di occupazione</h2>
+<p class="sub">Media del portafoglio: 28% nei prossimi 7 giorni e 17% nei prossimi 30. Sono indicati quelli più lontani dalla media; la riga nera nella barra segna la media a 30 giorni. Il calcolo usa le prenotazioni confermate e non distingue le notti bloccate.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Appartamento</th><th class="n">7 gg</th><th>30 gg</th><th class="n">Base / min</th><th>Azione suggerita</th></tr></thead><tbody id="lag"></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div class="pane">
+<h3>Azioni suggerite per il portafoglio</h3>
+<ul class="act">
+<li><b>27/12–5/1 è il buco principale.</b> Dopo Natale l'occupazione scende all'8–12%, Capodanno è al 15% e il 2–5 gennaio al 5–7%. Nel 2025 i 30 giorni dal 7/12 hanno chiuso al 57%. Abbassa il soggiorno minimo a 2 notti per 27–30/12 e 2–6/1; lascia 2–3 notti su Capodanno, dove l'ADR tiene (€270–638).</li>
+<li><b>Attiva il riempimento automatico delle notti orfane</b> (gap fill). Beyond ne segnala 4: Villa del Golfo 23/12 e 30/12 (circa €387), Mimose 8/12, Montanaro 13/12 e Villa Anna Grande 23–24/7/27 (circa €800).</li>
+<li><b>Sconti per soggiorni lunghi sotto il minimo.</b> Pia 8 e Famagosta 13 hanno venduto 5–7 notti a €36–40 con minimo €45. Controlla gli sconti settimanali sul canale o accettali come scelta voluta per riempire i nuovi annunci.</li>
+<li><b>Controlla la richiesta non confermata di Pia 14</b> (31/3–31/5/27, 61 notti a €4.000, cioè €66 a notte contro €6.439 pubblicati). Arriva subito dopo la fine del contratto lungo in corso.</li>
+<li><b>Nizza 128 ha ancora health score 1</b> e zero prenotazioni da almeno due settimane: verifica sincronizzazione e calendario su Kross Booking.</li>
+</ul>
+</div>
+<div>
+<h3>Andamento della settimana</h3>
+<p><b>Da notare in positivo.</b> Il pick-up ha lo stesso numero di prenotazioni del 2025 (67), ma vale il 50% in più: €18.343 contro €12.239, con ADR a €88 contro €64. Le spinte sono Capodanno (Villa del Golfo a €638 a notte, San Francesco 5 e Baita del Plan sopra €260) e l'estate 2027 (Villa Anna Grande a €544). Sui prossimi 12 mesi il ricavo prenotato è più che doppio rispetto a un anno fa. Dopo la riduzione del prezzo base del 30/11, Verdi 16 ha preso due prenotazioni (tra cui 30/12–6/1 a €176 a notte) e Quota 3 una.</p>
+<p><b>Da attenzionare.</b> Sui prossimi 30 giorni l'occupazione è al 18% contro il 24% del 2025 alla stessa data: Natale e Capodanno si prenotano più tardi. Le notti prenotate in settimana per dicembre sono meno del 2025 (136 contro 164). Nei prossimi 7 giorni l'ADR è a €54, il 10% sotto il 2025: i last-minute si chiudono vicino al minimo. 11 appartamenti non hanno nessuna prenotazione nei prossimi 30 giorni, 5 dei quali erano vuoti già la settimana scorsa (Nizza 128, Diaz 4F, Alta Via 4, Vittorio Veneto 10, Genova 15). Cancellata una prenotazione lunga a Milano 22 (83 notti, €4.548) il giorno dopo averla fatta.</p>
+<p class="note">Cancellazioni nella settimana: 8 su 75 nel 2026. Il dato 2025 (46 su 113) comprende anche le cancellazioni arrivate dopo, quindi il confronto netto con il 2025 è prudente. Report generato automaticamente il 7/12/2026.</p>
+</div>
+</div></section>
+
+<script>
+{
+const M=[["Nov 26",1,0],["Dic 26",136,164],["Gen 27",25,12],["Feb 27",28,6],["Mar 27",4,0],["Apr 27",6,0],["Lug 27",4,8],["Set 27",5,0]];
+const mx=Math.max(...M.flatMap(r=>[r[1],r[2]]));
+document.getElementById('months').innerHTML=M.map(([l,a,b])=>`<span class="lab">${l}</span><span class="track"><span class="bar" style="width:${a/mx*100}%"></span><span class="bar ly" style="width:${b/mx*100}%"></span></span><span class="val">${a} <small>/ ${b}</small></span>`).join('');
+const LD=[["0–7 gg",39,25],["8–30 gg",15,39],["31–90 gg",9,1],["oltre 90 gg",4,2]];
+const lx=39;
+document.getElementById('lead').innerHTML=LD.map(([l,a,b])=>`<span class="lab">${l}</span><span class="track"><span class="bar" style="width:${a/lx*100}%"></span><span class="bar ly" style="width:${b/lx*100}%"></span></span><span class="val">${a} <small>/ ${b}</small></span>`).join('');
+const DY=[68,21,18,25,27,23,17,18,15,17,15,14,14,13,11,11,14,25,26,26,12,11,10,8,15,13,7,6,6,5];
+const start=new Date(2026,11,7);
+document.getElementById('days').innerHTML=DY.map((v,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);const w=d.getDay();return `<div class="${w===5||w===6?'we':''}" style="height:${v/70*100}%" title="${d.getDate()}/${d.getMonth()+1}: ${v}%"></div>`}).join('');
+document.getElementById('dlab').innerHTML=DY.map((v,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);return `<span>${d.getDate()}</span>`}).join('');
+const A30=17;
+const G=[
+["Nizza 128",0,0,"126 / 40","Health score 1 da due settimane: verifica sync e blocchi su Kross"],
+["Diaz 4F",0,0,"62 / 35","Base già ridotta il 30/11 senza effetto: soggiorno minimo 1 notte e controlla foto e testi"],
+["Bartoli",0,0,"85 / 40","Base già ridotta il 30/11: soggiorno minimo 1–2 notti e sconto last-minute"],
+["Alta Via 1, 2, 4",0,0,"58–65 / 34–38","Entroterra (Altare): apri a soggiorni di 1 notte e sconti settimanali/mensili per chi lavora in zona"],
+["Ferrari 135",0,0,"79 / 40","Soggiorno minimo 1–2 notti fino al 23/12"],
+["Piccone 4",0,0,"105 / 40","Base sopra Piccone 14 a pari zona: valuta −5/−10%"],
+["Villa Anna Piccolo",0,0,"147 / 75","Chiusa per stagione? Altrimenti minimo stagionale più basso a dicembre"],
+["Vittorio Veneto 10",0,0,"157 / 40","Base alta per la stagione: chiedi un'analisi a Beyond"],
+["Genova 15",0,0,"189 / 55","Base alta per la stagione: chiedi un'analisi a Beyond"],
+["Bernardo 12",0,3,"103 / 40","Capodanno venduto: soggiorno minimo 2 notti a Natale"],
+["Bagnasco",0,7,"120 / 50","Soggiorno minimo 2 notti su 27/12–3/1"],
+["Zandonai 2",0,10,"110 / 55","Minimo modificato il 30/11 (ora €55) con calendario quasi vuoto: valuta €45–50 fino a metà gennaio"],
+["Siffredi Grande",0,10,"80 / 40","3 camere a Genova: punta su gruppi e famiglie per 27/12–5/1"],
+["Gramsci 7",14,3,"110 / 40","Soggiorno minimo 2 notti e sconto last-minute"],
+["Tardy Benech",14,3,"132 / 40","Base alta rispetto ai bilocali di Savona: valuta −5%"],
+["Bottini",14,3,"126 / 40","Soggiorno minimo 2 notti; Celle è debole d'inverno, valuta −5%"],
+["Famagosta 13",14,3,"90 / 45","Nuovo; ha venduto 7 notti a €40: rivedi gli sconti settimanali"],
+["Quota 3",14,3,"85 / 40","Base ridotta il 30/11 e già una prenotazione: aspetta un'altra settimana"]];
+document.getElementById('lag').innerHTML=G.map(([n,a,b,p,t])=>`<tr><td data-l="Appartamento">${n}</td><td class="n" data-l="7 gg">${a}%</td><td data-l="30 gg"><span><span class="occ"><i style="width:${b}%"></i><em style="left:${A30}%"></em></span>${b}%</span></td><td class="n" data-l="Base / min">€${p}</td><td data-l="Azione">${t}</td></tr>`).join('');
+}
+</script>
+</body></html>
