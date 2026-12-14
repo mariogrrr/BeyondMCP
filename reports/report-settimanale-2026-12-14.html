@@ -1,0 +1,128 @@
+<title>Report prenotazioni settimanale</title>
+<meta name="claude:search" content="Report settimanale del portafoglio di appartamenti in affitto breve: pick-up della settimana, ADR migliori e peggiori, distribuzione delle notti per mese di soggiorno, confronto con l'anno precedente e appartamenti in ritardo di occupazione con azioni suggerite. Pagina scura in stile bollettino, con barre e tabelle.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: weekly revenue bulletin for a property manager
+   IDEA a weather bulletin for bookings: pressure ahead or behind last year
+   PICTURE pick-up nights by stay month, this year vs same week 2025, as paired bars
+   COLOUR navy ground, yellow = 2026, teal = 2025, red for alerts
+   TYPE Red Hat Display 800 + Red Hat Text
+   LAYOUT finding + KPI strip on top, chart full width, tables in two columns, stack on phone */
+:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--ink:#eef1fb;--mute:#a9b3d6;--line:#26336a;--ty:#f7e463;--ly:#4fc1c6;--bad:#ff6b52;--good:#7fe0a0}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2{font-family:"Red Hat Display",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;max-width:22ch}
+h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.sub{color:var(--mute);margin:10px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:24px}
+.k{background:var(--panel);padding:14px 16px}
+.k p{margin:0;color:var(--mute);font-size:14px}
+.k b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Red Hat Display",sans-serif;margin:4px 0;white-space:nowrap}
+.k span{font-size:14px;color:var(--mute);white-space:nowrap}
+.up{color:var(--good)!important}.dn{color:var(--bad)!important}
+.sec{border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 18px}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mute);margin-bottom:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.br{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.bl{font-weight:600}
+.bt{display:grid;gap:3px}
+.b{height:12px;border-radius:0 4px 4px 0;min-width:2px}
+.b.ty{background:var(--ty)}.b.ly{background:var(--ly);height:8px}
+.bv{text-align:right;font-variant-numeric:tabular-nums;line-height:1.2}
+.bv b{display:block}.bv span{color:var(--ly);font-size:14px}
+.note{background:var(--panel);border-left:3px solid var(--bad);padding:12px 16px;border-radius:0 8px 8px 0;margin-top:18px;max-width:80ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:14px;border-bottom:1px solid var(--line);padding:8px 8px 8px 0}
+td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n{text-align:right}
+.act{color:var(--mute);font-size:14px;min-width:16em}
+h3{font:800 18px "Red Hat Display",sans-serif;margin:0 0 8px}
+h3.g{color:var(--good)}h3.r{color:var(--bad)}
+ul.c{margin:0;padding-left:20px;max-width:80ch}
+ul.c li{margin-bottom:10px}
+.foot{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px 6px 0}.act{min-width:12em}.br{grid-template-columns:4.2em minmax(0,1fr) 3.6em}}
+</style>
+
+<header class="band"><div class="wrap">
+<p class="sub" style="margin:0 0 10px">Report settimanale · prenotazioni create dal 7 al 13 dicembre 2026 · 105 listing (85 attivi)</p>
+<h1>Pick-up in linea con il 2025 e ADR in crescita, ma i prossimi 30 giorni sono scoperti</h1>
+<div class="kpis">
+ <div class="k"><p>Ricavo prenotato</p><b>€17.645</b><span class="up">+5%</span> <span>vs €16.858</span></div>
+ <div class="k"><p>Notti prenotate</p><b>230</b><span class="up">+1%</span> <span>vs 228</span></div>
+ <div class="k"><p>ADR</p><b>€77</b><span class="up">+4%</span> <span>vs €74</span></div>
+ <div class="k"><p>Prenotazioni confermate</p><b>62</b><span>vs 65 nel 2025</span></div>
+ <div class="k"><p>Occupazione prossimi 30 gg</p><b>16%</b><span>7 gg: 25%</span></div>
+</div>
+</div></header>
+
+<section class="band sec"><div class="wrap">
+<h2>Per quale periodo sono arrivate le prenotazioni</h2>
+<p class="lead">Notti prenotate nella settimana, divise per mese di soggiorno, confrontate con la stessa settimana del 2025 (8–14 dicembre). Il 63% delle notti è per dicembre, il 27% per gennaio: domanda quasi tutta a breve termine. Gennaio cresce molto (63 notti contro 23), mentre febbraio e la prenotazione anticipata per l’estate sono più deboli dell’anno scorso.</p>
+<div class="legend"><span><i style="background:var(--ty)"></i>Settimana 2026</span><span><i style="background:var(--ly)"></i>Stessa settimana 2025</span></div>
+<div class="br"><div class="bl">Dic</div><div class="bt"><div class="b ty" style="width:92.3%"></div><div class="b ly" style="width:100.0%"></div></div><div class="bv"><b>144</b><span>156</span></div></div><div class="br"><div class="bl">Gen</div><div class="bt"><div class="b ty" style="width:40.4%"></div><div class="b ly" style="width:14.7%"></div></div><div class="bv"><b>63</b><span>23</span></div></div><div class="br"><div class="bl">Feb</div><div class="bt"><div class="b ty" style="width:3.8%"></div><div class="b ly" style="width:13.5%"></div></div><div class="bv"><b>6</b><span>21</span></div></div><div class="br"><div class="bl">Mar</div><div class="bt"><div class="b ty" style="width:1.9%"></div><div class="b ly" style="width:0.0%"></div></div><div class="bv"><b>3</b><span>0</span></div></div><div class="br"><div class="bl">Apr</div><div class="bt"><div class="b ty" style="width:0.0%"></div><div class="b ly" style="width:3.8%"></div></div><div class="bv"><b>0</b><span>6</span></div></div><div class="br"><div class="bl">Mag</div><div class="bt"><div class="b ty" style="width:0.0%"></div><div class="b ly" style="width:1.9%"></div></div><div class="bv"><b>0</b><span>3</span></div></div><div class="br"><div class="bl">Giu</div><div class="bt"><div class="b ty" style="width:4.5%"></div><div class="b ly" style="width:0.6%"></div></div><div class="bv"><b>7</b><span>1</span></div></div><div class="br"><div class="bl">Lug</div><div class="bt"><div class="b ty" style="width:1.9%"></div><div class="b ly" style="width:2.6%"></div></div><div class="bv"><b>3</b><span>4</span></div></div><div class="br"><div class="bl">Ago</div><div class="bt"><div class="b ty" style="width:0.0%"></div><div class="b ly" style="width:0.6%"></div></div><div class="bv"><b>0</b><span>1</span></div></div><div class="br"><div class="bl">Set</div><div class="bt"><div class="b ty" style="width:0.0%"></div><div class="b ly" style="width:8.3%"></div></div><div class="bv"><b>0</b><span>13</span></div></div><div class="br"><div class="bl">Dic 2027</div><div class="bt"><div class="b ty" style="width:2.6%"></div><div class="b ly" style="width:0.0%"></div></div><div class="bv"><b>4</b><span>0</span></div></div>
+<div class="note"><b>Da decidere:</b> 3 prenotazioni lunghe <b>non confermate</b> (21/12 → 31/05) su Pia 8, Bartoli e Diaz 4F: 483 notti per €17.050 in totale, ADR €29–41, sotto il prezzo minimo di questi appartamenti (€40–45). Bloccano l’inverno di 3 unità: valuta se accettarle come affitto medio-lungo o rifiutarle. Non sono incluse nei numeri sopra.</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Pick-up della settimana: migliori e peggiori per ADR</h2>
+<p class="lead">62 prenotazioni confermate, soggiorno medio di 3.7 notti (2025: 3.5), anticipo mediano di 10 giorni. Le migliori sono quasi tutte Capodanno e ville; le peggiori sono soggiorni last-minute di dicembre sotto i €40 a notte.</p>
+<div class="cols">
+<div><h3 class="g">ADR più alto</h3><div class="scroll"><table><thead><tr><th>Appartamento</th><th class="n">Check-in</th><th class="n">Notti</th><th class="n">Totale</th><th class="n">ADR</th></tr></thead><tbody><tr><td>Monaco - Villa del Golfo</td><td class="n">05/06/27</td><td class="n">7</td><td class="n">€2.475</td><td class="n"><b>€354</b></td></tr><tr><td>Monaco - Villa del Golfo</td><td class="n">03/01/27</td><td class="n">2</td><td class="n">€507</td><td class="n"><b>€253</b></td></tr><tr><td>Campana</td><td class="n">31/12/26</td><td class="n">2</td><td class="n">€428</td><td class="n"><b>€214</b></td></tr><tr><td>Paradiso 3 A</td><td class="n">30/12/26</td><td class="n">2</td><td class="n">€417</td><td class="n"><b>€208</b></td></tr><tr><td>Molo</td><td class="n">31/12/26</td><td class="n">2</td><td class="n">€411</td><td class="n"><b>€206</b></td></tr></tbody></table></div></div>
+<div><h3 class="r">ADR più basso</h3><div class="scroll"><table><thead><tr><th>Appartamento</th><th class="n">Check-in</th><th class="n">Notti</th><th class="n">Totale</th><th class="n">ADR</th></tr></thead><tbody><tr><td>Venezia</td><td class="n">11/12/26</td><td class="n">1</td><td class="n">€37</td><td class="n"><b>€37</b></td></tr><tr><td>Alta Via 2</td><td class="n">07/12/26</td><td class="n">2</td><td class="n">€77</td><td class="n"><b>€39</b></td></tr><tr><td>Altare</td><td class="n">20/12/26</td><td class="n">4</td><td class="n">€156</td><td class="n"><b>€39</b></td></tr><tr><td>Famagosta 13</td><td class="n">14/12/26</td><td class="n">5</td><td class="n">€196</td><td class="n"><b>€39</b></td></tr><tr><td>Brignoni 1</td><td class="n">13/12/26</td><td class="n">3</td><td class="n">€119</td><td class="n"><b>€40</b></td></tr></tbody></table></div></div>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Portafoglio rispetto all’anno scorso</h2>
+<p class="lead">Settimana di pick-up confrontata con la stessa settimana del 2025, e prenotazioni già a calendario (on the books) per i soggiorni dal 14 dicembre al 31 marzo, confrontate con quelle presenti alla stessa data dell’anno scorso.</p>
+<div class="cols">
+<div class="scroll"><table><thead><tr><th>Pick-up settimanale</th><th class="n">2026</th><th class="n">2025</th><th class="n">Var.</th></tr></thead><tbody>
+<tr><td>Prenotazioni create (lorde)</td><td class="n">81</td><td class="n">106</td><td class="n dn">−24%</td></tr>
+<tr><td>Cancellate nella settimana</td><td class="n">16</td><td class="n">41</td><td class="n up">−61%</td></tr>
+<tr><td>Confermate nette</td><td class="n">62</td><td class="n">65</td><td class="n">−5%</td></tr>
+<tr><td>Notti</td><td class="n">230</td><td class="n">228</td><td class="n up">+1%</td></tr>
+<tr><td>Ricavo</td><td class="n">€17.645</td><td class="n">€16.858</td><td class="n up">+5%</td></tr>
+<tr><td>ADR</td><td class="n">€77</td><td class="n">€74</td><td class="n up">+4%</td></tr>
+<tr><td>Capodanno (check-in 28/12–1/1)</td><td class="n">10 · €163</td><td class="n">11 · €159</td><td class="n">ADR +2%</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>On the books 14/12–31/03</th><th class="n">Oggi</th><th class="n">Un anno fa</th><th class="n">Var.</th></tr></thead><tbody>
+<tr><td>Ricavo a calendario</td><td class="n">€75.324</td><td class="n">€46.497</td><td class="n up">+62%</td></tr>
+<tr><td>Notti prenotate</td><td class="n">812</td><td class="n">552</td><td class="n up">+47%</td></tr>
+<tr><td>ADR</td><td class="n">€93</td><td class="n">€84</td><td class="n up">+10%</td></tr>
+<tr><td>Occupazione</td><td class="n">9%</td><td class="n">10%</td><td class="n dn">−1 pt</td></tr>
+<tr><td>Ricavo finale 2025/26 sullo stesso periodo</td><td class="n" colspan="2">€200.125</td><td class="n">38% già coperto</td></tr>
+<tr><td>Canali (prenotazioni a calendario)</td><td class="n" colspan="3">Booking.com 57 · Airbnb 42</td></tr>
+</tbody></table></div>
+</div>
+<p class="foot">La crescita di ricavo e notti a calendario viene soprattutto dagli appartamenti entrati in portafoglio nel 2026; l’occupazione per unità è leggermente sotto l’anno scorso.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Appartamenti in ritardo sull’occupazione</h2>
+<p class="lead">Media del portafoglio (85 listing attivi, notti disponibili): <b>25%</b> nei prossimi 7 giorni, <b>16%</b> nei prossimi 30. Qui sotto i 33 appartamenti più indietro, con occupazione a 30 giorni al 10% o meno. “Notti LY” sono le notti vendute negli stessi 30 giorni l’anno scorso; “ADR richiesto” è il prezzo medio che Beyond sta pubblicando sulle notti libere.</p>
+<div class="scroll"><table><thead><tr><th>Appartamento</th><th class="n">Occ. 7 gg</th><th class="n">Occ. 30 gg</th><th class="n">Notti LY</th><th class="n">ADR richiesto</th><th>Azione suggerita</th></tr></thead><tbody><tr><td>Arturo Martini</td><td class="n">0%</td><td class="n">0%</td><td class="n">17</td><td class="n">€86</td><td class="act">L’anno scorso 17 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Ferrari 135</td><td class="n">0%</td><td class="n">0%</td><td class="n">13</td><td class="n">€71</td><td class="act">L’anno scorso 13 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Grosso</td><td class="n">0%</td><td class="n">0%</td><td class="n">12</td><td class="n">€81</td><td class="act">L’anno scorso 12 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Lottero</td><td class="n">0%</td><td class="n">0%</td><td class="n">8</td><td class="n">€85</td><td class="act">Min stay 1–2 notti e sconto last-minute sulle notti libere dei prossimi 7 giorni</td></tr><tr><td>Mimose</td><td class="n">0%</td><td class="n">0%</td><td class="n">7</td><td class="n">€74</td><td class="act">Min stay 1–2 notti e sconto last-minute sulle notti libere dei prossimi 7 giorni</td></tr><tr><td>Oleandri</td><td class="n">0%</td><td class="n">0%</td><td class="n">8</td><td class="n">€72</td><td class="act">Min stay 1–2 notti e sconto last-minute sulle notti libere dei prossimi 7 giorni</td></tr><tr><td>Strette</td><td class="n">0%</td><td class="n">0%</td><td class="n">16</td><td class="n">€99</td><td class="act">L’anno scorso 16 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Venezia</td><td class="n">0%</td><td class="n">0%</td><td class="n">14</td><td class="n">€51</td><td class="act">L’anno scorso 14 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Piccone 14</td><td class="n">0%</td><td class="n">0%</td><td class="n">21</td><td class="n">€94</td><td class="act">L’anno scorso 21 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Alta Via 1</td><td class="n">0%</td><td class="n">0%</td><td class="n">17</td><td class="n">€48</td><td class="act">Raccomandazione Beyond: base €58→€56. Prenotazione di Capodanno (31/12–3/1) arrivata sabato</td></tr><tr><td>Alta Via 2</td><td class="n">0%</td><td class="n">0%</td><td class="n">16</td><td class="n">€58</td><td class="act">Accetta raccomandazione Beyond: base €65→€62</td></tr><tr><td>Alta Via 4</td><td class="n">0%</td><td class="n">0%</td><td class="n">7</td><td class="n">€57</td><td class="act">Accetta raccomandazione Beyond: base €63→€60</td></tr><tr><td>Bottini</td><td class="n">0%</td><td class="n">0%</td><td class="n">—</td><td class="n">€108</td><td class="act">Accetta raccomandazione Beyond: base €126→€120</td></tr><tr><td>Al Castello - Villa Anna Grande</td><td class="n">0%</td><td class="n">0%</td><td class="n">—</td><td class="n">€220</td><td class="act">Struttura nuova senza storico; prezzo medio richiesto €220 è alto per l’inverno: lancia analisi base price e valuta −10% sulle notti libere di dicembre</td></tr><tr><td>Al Castello - Villa Anna Piccolo</td><td class="n">0%</td><td class="n">0%</td><td class="n">—</td><td class="n">€141</td><td class="act">Struttura nuova senza storico; prezzo medio richiesto €141 è alto per l’inverno: lancia analisi base price e valuta −10% sulle notti libere di dicembre</td></tr><tr><td>Praga 3</td><td class="n">0%</td><td class="n">0%</td><td class="n">—</td><td class="n">€122</td><td class="act">Struttura nuova senza storico; prezzo medio richiesto €122 è alto per l’inverno: lancia analisi base price e valuta −10% sulle notti libere di dicembre</td></tr><tr><td>Paradiso 3 B</td><td class="n">0%</td><td class="n">0%</td><td class="n">—</td><td class="n">€108</td><td class="act">Struttura nuova senza storico; prezzo medio richiesto €108 è alto per l’inverno: lancia analisi base price e valuta −10% sulle notti libere di dicembre</td></tr><tr><td>Piave 49</td><td class="n">0%</td><td class="n">0%</td><td class="n">—</td><td class="n">€121</td><td class="act">Struttura nuova senza storico; prezzo medio richiesto €121 è alto per l’inverno: lancia analisi base price e valuta −10% sulle notti libere di dicembre</td></tr><tr><td>Quota 3</td><td class="n">0%</td><td class="n">0%</td><td class="n">—</td><td class="n">€77</td><td class="act">Accetta raccomandazione Beyond: base €85→€81</td></tr><tr><td>Gioiello</td><td class="n">0%</td><td class="n">3%</td><td class="n">13</td><td class="n">€106</td><td class="act">L’anno scorso 13 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>San Francesco 5</td><td class="n">0%</td><td class="n">3%</td><td class="n">—</td><td class="n">€72</td><td class="act">Nessuno storico: min stay 1–2 notti, sconti last-minute in modalità “occupancy”, controlla foto e visibilità sui canali</td></tr><tr><td>Bernardo 12</td><td class="n">0%</td><td class="n">3%</td><td class="n">—</td><td class="n">€82</td><td class="act">Nessuno storico: min stay 1–2 notti, sconti last-minute in modalità “occupancy”, controlla foto e visibilità sui canali</td></tr><tr><td>Piccone 4</td><td class="n">14%</td><td class="n">3%</td><td class="n">—</td><td class="n">€97</td><td class="act">Nessuno storico: min stay 1–2 notti, sconti last-minute in modalità “occupancy”, controlla foto e visibilità sui canali</td></tr><tr><td>Boragine</td><td class="n">0%</td><td class="n">7%</td><td class="n">20</td><td class="n">€66</td><td class="act">L’anno scorso 20 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Campana</td><td class="n">0%</td><td class="n">7%</td><td class="n">24</td><td class="n">€102</td><td class="act">L’anno scorso 24 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Gozzano</td><td class="n">0%</td><td class="n">7%</td><td class="n">10</td><td class="n">€71</td><td class="act">Min stay 1–2 notti e sconto last-minute sulle notti libere dei prossimi 7 giorni</td></tr><tr><td>Leoni</td><td class="n">0%</td><td class="n">7%</td><td class="n">12</td><td class="n">€80</td><td class="act">L’anno scorso 12 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Paradiso 3 A</td><td class="n">0%</td><td class="n">7%</td><td class="n">16</td><td class="n">€78</td><td class="act">L’anno scorso 16 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Quota 6</td><td class="n">0%</td><td class="n">7%</td><td class="n">—</td><td class="n">€67</td><td class="act">Nessuno storico: min stay 1–2 notti, sconti last-minute in modalità “occupancy”, controlla foto e visibilità sui canali</td></tr><tr><td>Altare</td><td class="n">0%</td><td class="n">8%</td><td class="n">20</td><td class="n">€52</td><td class="act">L’anno scorso 20 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Garibaldi</td><td class="n">0%</td><td class="n">10%</td><td class="n">19</td><td class="n">€82</td><td class="act">L’anno scorso 19 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>Milano 22</td><td class="n">0%</td><td class="n">10%</td><td class="n">16</td><td class="n">€71</td><td class="act">L’anno scorso 16 notti nello stesso periodo, ora quasi vuoto: sconto last-minute del 10–15% sulle notti libere entro 7 giorni e min stay a 1 notte</td></tr><tr><td>San Pietro</td><td class="n">14%</td><td class="n">10%</td><td class="n">—</td><td class="n">€86</td><td class="act">Nessuno storico: min stay 1–2 notti, sconti last-minute in modalità “occupancy”, controlla foto e visibilità sui canali</td></tr></tbody></table></div>
+<p class="foot">Sotto la media anche, ma meno critici (21): Bagnasco (11%), Brignoni 1 (12%), Padre Lorenzo Piazza 32 (13%), Ciarli (13%), Perugia (13%), Saredo 22 (13%), Gramsci 7 (13%), Cornice (14%), Vittorio Veneto 50 (15%), Calcagno (15%), Molo (20%), Bracelli (20%), Borgo Castello (21%), Bonfante 26 (23%), Pirandello 5 (23%), Verdi 16 (23%), Giovanni XXIII (27%), Roma Ariston (27%), Colcavagno (30%), Monaco - Villa del Golfo (36%), Assereto (40%). Esclusi Bartoli e Pia 8, bloccati dalle prenotazioni lunghe non confermate.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Andamento: cosa notare</h2>
+<ul class="c">
+<li><b>Positivo:</b> la settimana vale €17,6k, il 5% in più del 2025 con ADR +4%. Gennaio è partito bene (63 notti contro 23). Le ville trainano il valore: Monaco – Villa del Golfo ha preso 7 notti a giugno 2027 a €354 a notte (€2.475).</li>
+<li><b>Positivo:</b> le prenotazioni a calendario fino a marzo valgono +62% rispetto a un anno fa, con ADR +10%.</li>
+<li><b>Da attenzionare, Capodanno:</b> in settimana sono saltate prenotazioni di Capodanno per circa €3,8k (Cassari 3B €1.275, Perugia €948, Vittorio Veneto 50 €853, Boragine due volte). Le notti tra 28/12 e 2/1 sono di nuovo libere: tieni min stay 2–3 notti e prezzi alti fino al 20/12, poi valuta gap fill.</li>
+<li><b>Da attenzionare, prossimi 7–30 giorni:</b> 19 appartamenti attivi hanno zero notti prenotate nei prossimi 30 giorni, tra cui Piccone 14, Arturo Martini, Alta Via 1/2, Strette e Venezia, che l’anno scorso avevano 14–21 notti nello stesso periodo. Le 5 raccomandazioni di base price di Beyond (Alta Via 1, 2, 4, Bottini, Quota 3) scadono il 20/12.</li>
+<li><b>Da attenzionare, nuove strutture:</b> Villa Anna Grande e Piccolo, Praga 3, Piave 49 e Paradiso 3 B chiedono più di €100 a notte a dicembre senza nessuna prenotazione: probabilmente il base price è alto per la bassa stagione.</li>
+<li><b>Prezzi bassi:</b> 6 prenotazioni sotto i €40 a notte, quasi tutte last-minute. Il prezzo minimo a €40 su gran parte del portafoglio è il pavimento effettivo in inverno.</li>
+</ul>
+<p class="foot" style="margin-top:20px">Fonte: Beyond (Neyoba MCP), dati letti lunedì 14/12/2026 alle 07:50 UTC. Ricavi = importo di locazione. Le prenotazioni cancellate sono escluse dal pick-up netto.</p>
+</div></section>
